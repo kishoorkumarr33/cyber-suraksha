@@ -7,6 +7,9 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  ...(process.env["VERCEL"] || process.env["NITRO_PRESET"] === "vercel"
+    ? { nitro: { preset: "vercel" } }
+    : {}),
   vite: {
     server: {
       port: 3000,
