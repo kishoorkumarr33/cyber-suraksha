@@ -1,0 +1,507 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-cyber-black: var(--cyber-black);
+  --color-cyber-navy: var(--cyber-navy);
+  --color-cyber-crimson: var(--cyber-crimson);
+  --color-cyber-neonred: var(--cyber-neonred);
+  --color-cyber-electricblue: var(--cyber-electricblue);
+  --color-cyber-cyan: var(--cyber-cyan);
+  --color-cyber-deepblue: var(--cyber-deepblue);
+  --color-cyber-white: var(--cyber-white);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --cyber-black: #0A0A0A;
+  --cyber-navy: #18181B;
+  --cyber-crimson: #991B1B;
+  --cyber-neonred: #DC2626;
+  --cyber-electricblue: #0A0A0A;
+  --cyber-cyan: #EF4444;
+  --cyber-deepblue: #1E293B;
+  --cyber-white: #F3F4F6;
+
+  --background: #E5E7EB;
+  --foreground: #0A0A0A;
+  --card: #F3F4F6;
+  --card-foreground: #0A0A0A;
+  --popover: #F3F4F6;
+  --popover-foreground: #0A0A0A;
+  --primary: #DC2626;
+  --primary-foreground: #FFFFFF;
+  --secondary: #D1D5DB;
+  --secondary-foreground: #0A0A0A;
+  --muted: #D1D5DB;
+  --muted-foreground: #374151;
+  --accent: #FEE2E2;
+  --accent-foreground: #991B1B;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #CBD5E1;
+  --input: #F3F4F6;
+  --ring: #DC2626;
+  --chart-1: #DC2626;
+  --chart-2: #0A0A0A;
+  --chart-3: #EF4444;
+  --chart-4: #B91C1C;
+  --chart-5: #18181B;
+  --sidebar: #F3F4F6;
+  --sidebar-foreground: #0A0A0A;
+  --sidebar-primary: #DC2626;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #D1D5DB;
+  --sidebar-accent-foreground: #0A0A0A;
+  --sidebar-border: #CBD5E1;
+  --sidebar-ring: #DC2626;
+}
+
+.light, :root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --cyber-black: #050811;
+  --cyber-navy: #0B1120;
+  --cyber-crimson: #EF4444;
+  --cyber-neonred: #F87171;
+  --cyber-electricblue: #38BDF8;
+  --cyber-cyan: #38BDF8;
+  --cyber-deepblue: #0F172A;
+  --cyber-white: #FFFFFF;
+
+  --background: #0B0F19;
+  --foreground: #F8FAFC;
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --primary: #DC2626;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1F2937;
+  --secondary-foreground: #F9FAFB;
+  --muted: #1F2937;
+  --muted-foreground: #94A3B8;
+  --accent: #2A1717;
+  --accent-foreground: #FCA5A5;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1F2937;
+  --input: #111827;
+  --ring: #DC2626;
+  --chart-1: #EF4444;
+  --chart-2: #38BDF8;
+  --chart-3: #F87171;
+  --chart-4: #F59E0B;
+  --chart-5: #10B981;
+  --sidebar: #111827;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #DC2626;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1F2937;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #1F2937;
+  --sidebar-ring: #DC2626;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Bold Typography Hierarchy */
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h4, h5, h6 {
+    font-weight: 700;
+  }
+
+  label, .form-label {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  button, .btn {
+    font-weight: 700;
+  }
+}
+
+/* Solid Non-Transparent Inputs & UI Controls (No Transparency) */
+input, textarea, select {
+  background-color: var(--color-card) !important;
+  color: var(--color-foreground) !important;
+  border-color: var(--color-border) !important;
+  opacity: 1 !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  background-color: var(--color-card) !important;
+  border-color: #DC2626 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25) !important;
+}
+
+.cyber-card {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+  color: var(--color-foreground) !important;
+  opacity: 1 !important;
+}
+
+.cyber-form {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.3);
+  color: var(--color-foreground) !important;
+  opacity: 1 !important;
+}
+
+.cyber-input-solid {
+  background-color: var(--color-card) !important;
+  border: 2px solid var(--color-border) !important;
+  color: var(--color-foreground) !important;
+  opacity: 1 !important;
+}
+
+.cyber-input-solid:focus {
+  border-color: #DC2626 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25) !important;
+}
+
+.dark input, .dark textarea, .dark select {
+  background-color: #111827 !important;
+  color: #F8FAFC !important;
+  border-color: #374151 !important;
+}
+
+.dark input:focus, .dark textarea:focus, .dark select:focus {
+  background-color: #111827 !important;
+  border-color: #EF4444 !important;
+}
+
+/* Red and Black Action Gradient Buttons */
+.btn-red-blue-gradient,
+.btn-red-black-gradient {
+  background: linear-gradient(135deg, #0A0A0A 0%, #B91C1C 55%, #DC2626 100%);
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28), 0 2px 6px rgba(10, 10, 10, 0.2);
+  transition: all 0.2s ease;
+}
+
+.btn-red-blue-gradient:hover,
+.btn-red-black-gradient:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.38), 0 3px 8px rgba(10, 10, 10, 0.3);
+}
+
+.btn-black-solid {
+  background-color: #0A0A0A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #18181B !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease;
+}
+
+.btn-black-solid:hover {
+  background-color: #27272A !important;
+}
+
+/* High Visibility Ordered Form Textures & Contrast */
+.form-section-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.dark .form-section-card {
+  background-color: #111827;
+  border-color: #374151;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.form-label-high-vis {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin-bottom: 0.375rem;
+}
+
+.dark .form-label-high-vis {
+  color: #F8FAFC;
+}
+
+.form-input-high-vis {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--color-border) !important;
+  background-color: var(--color-card) !important;
+  color: var(--color-foreground) !important;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.form-input-high-vis:focus {
+  border-color: #DC2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+  outline: none !important;
+}
+
+.dark .form-input-high-vis {
+  background-color: #0F172A !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.dark .form-input-high-vis:focus {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+}
+
+/* Soft Grey Surfaces in Light Mode (preserving pure white for print) */
+@media screen {
+  :root:not(.dark) .bg-white {
+    background-color: #F3F4F6 !important;
+  }
+  :root:not(.dark) .bg-white\/95 {
+    background-color: rgba(243, 244, 246, 0.95) !important;
+  }
+  :root:not(.dark) .bg-white\/90 {
+    background-color: rgba(243, 244, 246, 0.9) !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT ALIGNMENT & COURT DOSSIER STYLESHEET
+   Ensures clean, official, perfectly formatted A4 legal document output.
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 12mm 15mm;
+  }
+
+  /* Force pure white background and solid crisp black text */
+  html, body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide interactive application UI components */
+  header,
+  nav,
+  aside,
+  footer,
+  button,
+  .print\:hidden,
+  .no-print,
+  [data-no-print="true"],
+  .sonner-toaster,
+  input[type="file"],
+  #evidence-file-verifier,
+  .cyber-cursor-hud,
+  canvas {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Strip layout wrappers */
+  .relative.z-10.flex.min-h-screen.flex-col {
+    display: block !important;
+    min-height: auto !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  /* Dossier Print Container */
+  .printable-court-dossier {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Section cards inside dossier */
+  .print-section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 12pt !important;
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+    border-radius: 4px !important;
+  }
+
+  /* Table styling */
+  .printable-court-dossier table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    margin: 4pt 0 !important;
+  }
+
+  .printable-court-dossier th,
+  .printable-court-dossier td {
+    border: 1px solid #1E293B !important;
+    padding: 4.5pt 6.5pt !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    vertical-align: top !important;
+  }
+
+  .printable-court-dossier th {
+    background-color: #F1F5F9 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 8.5pt !important;
+    letter-spacing: 0.05em !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .printable-court-dossier .hash-cell {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-size: 8pt !important;
+    word-break: break-all !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* Detail row key-values */
+  .print-kv-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0 !important;
+    border: 1px solid #1E293B !important;
+  }
+
+  .print-kv-item {
+    padding: 5pt 7pt !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    border-right: 1px solid #E2E8F0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-kv-item:nth-child(2n) {
+    border-right: none !important;
+  }
+
+  .print-kv-label {
+    font-size: 8pt !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    margin-bottom: 2pt !important;
+    display: block !important;
+  }
+
+  .print-kv-value {
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
+  /* Prevent split on signature block */
+  .print-signature-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-top: 14pt !important;
+    border: 1px solid #000000 !important;
+    padding: 10pt !important;
+    background: #FAFAFA !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
