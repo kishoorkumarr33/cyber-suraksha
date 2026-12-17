@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Scale, BookOpen, Search, ShieldCheck, ArrowRight, Sparkles } from "lucide-react";
+import { ModelBenchmarkTables } from "@/components/ModelBenchmarkTables";
 
 export const Route = createFileRoute("/legal")({
   head: () => ({
@@ -260,6 +261,11 @@ function Legal() {
             </div>
           )}
         </aside>
+      </div>
+
+      {/* Model Benchmark & Legal Section Mapping Accuracy Tables */}
+      <div className="mt-12">
+        <ModelBenchmarkTables showDetection={true} showLegal={true} />
       </div>
     </div>
   );

@@ -25,6 +25,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { checkIndicator } from "@/lib/ai.functions";
 import { analyzeIndicatorLocal, type TruecallerIntelligence } from "@/lib/ml-models";
+import { ModelBenchmarkTables } from "@/components/ModelBenchmarkTables";
 
 export const Route = createFileRoute("/shield/checker")({
   head: () => ({
@@ -524,6 +525,9 @@ function BeforeYouPayChecker() {
           </Card>
         </div>
       )}
+
+      {/* Detection & Legal Mapping Benchmark Tables */}
+      <ModelBenchmarkTables showDetection={true} showLegal={false} />
     </div>
   );
 }
