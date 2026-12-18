@@ -46,12 +46,41 @@ export const LEGAL_MAPPING_BENCHMARKS = [
   { category: "Average", svm: 80.5, proposed: 92.4, isSummary: true },
 ];
 
+export const OVERALL_COMPARISON_BENCHMARKS = [
+  {
+    method: "Signature-based / Manual",
+    detectionAccuracy: 86.4,
+    fpr: 8.9,
+    triageTime: 42.5,
+    legalAccuracy: 71.3,
+    isProposed: false,
+  },
+  {
+    method: "SVM-based",
+    detectionAccuracy: 91.2,
+    fpr: 5.6,
+    triageTime: 18.7,
+    legalAccuracy: 80.5,
+    isProposed: false,
+  },
+  {
+    method: "Proposed Method (RF + LSTM & Transformer)",
+    detectionAccuracy: 97.6,
+    fpr: 2.1,
+    triageTime: 3.8,
+    legalAccuracy: 92.4,
+    isProposed: true,
+  },
+];
+
 export function ModelBenchmarkTables({
   showDetection = true,
   showLegal = true,
+  showOverall = true,
 }: {
   showDetection?: boolean;
   showLegal?: boolean;
+  showOverall?: boolean;
 }) {
   return (
     <div className="space-y-6">
@@ -165,6 +194,65 @@ export function ModelBenchmarkTables({
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+      )}
+      {showOverall && (
+        <Card className="border-primary/20 shadow-sm">
+          <CardHeader className="pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                <CardTitle className="text-lg">
+                  Table 3: Overall System Performance &amp; Triage Comparison
+                </CardTitle>
+              </div>
+              <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
+                2.1% FPR &bull; 3.8 min Triage
+              </Badge>
+            </div>
+            <CardDescription className="text-xs">
+              Proposed RF + LSTM + Transformer framework vs. Signature-based/Manual and SVM baselines
+              (30 independent runs, one-way ANOVA p &lt; 0.05; SHA-256 Evidence Vault &amp; SHAP
+              explainability).
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="border-b bg-muted/40 text-left text-muted-foreground">
+                  <th className="py-2.5 px-3 font-semibold">Method</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Detection Accuracy (%)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">False Positive Rate (%)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Avg. Triage Time (min)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Legal Mapping (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {OVERALL_COMPARISON_BENCHMARKS.map((row) => (
+                  <tr
+                    key={row.method}
+                    className={
+                      row.isProposed
+                        ? "border-b bg-primary/10 font-bold text-foreground"
+                        : "border-b last:border-b-0 hover:bg-muted/20"
+                    }
+                  >
+                    <td className="py-2.5 px-3">{row.method}</td>
+                    <td className="py-2.5 px-3 text-right font-mono">
+                      {row.detectionAccuracy.toFixed(1)}%
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono">{row.fpr.toFixed(1)}%</td>
+                    <td className="py-2.5 px-3 text-right font-mono">
+                      {row.triageTime.toFixed(1)} min
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono text-primary">
+                      {row.legalAccuracy.toFixed(1)}%
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </CardContent>
